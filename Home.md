@@ -5,7 +5,7 @@ You can install Ubuntu directly from Linux using debootstrap. Debootstrap instal
 
 ### Step 1. First check that you have debootstrap installed.
 
-sudo apt-get install debootstrap
+`sudo apt-get install debootstrap`
 (NOTE: if you want to install a newer release than your current system, you normally need to install the backported debootstrap version, see: UbuntuBackports)
 
 ### Step 2. Partition device and make a filesystem.
@@ -13,7 +13,7 @@ sudo apt-get install debootstrap
 We will assume /dev/sda is the storage device for your fresh install.
 
 Remove former partitions and create the new one.
-
+```
 sudo fdisk /dev/sda
 
 WARNING: DOS-compatible mode is deprecated. It's strongly recommended to
@@ -72,18 +72,22 @@ The kernel still uses the old table. The new table will be used at
 the next reboot or after you run partprobe(8) or kpartx(8)
 Syncing disks.
 Make the filesystem
+```
 
-sudo mkfs.ext4 /dev/sda1
+`sudo mkfs.ext4 /dev/sda1`
+
 ### Step 3. Mount that new partition.
-
+```
 sudo mkdir /mnt/installer
 sudo mount /dev/sda1 /mnt/installer
-### Step 4. Download and install base system packages.
+```
 
-sudo debootstrap --verbose vivid /mnt/installer
+### Step 4. Download and install base system packages.
+`sudo debootstrap --verbose vivid /mnt/installer`
+
 ### Step 5. Copy files to the new install to keep your repositories
 
-vim /mnt/installer/etc/apt/sources.list
+```vim /mnt/installer/etc/apt/sources.list```
 aumentar universe multiverse
 ### Step 6. Chroot to your new install.
 
@@ -98,10 +102,10 @@ sudo chroot /mnt/installer
 change sources.list
 
 stable to devel  repo
-
+```
 apt-get update
 apt-get dist-upgrade
-
+```
 
 ### Step 7. Locale and language settings To make dpkg run without warning you need to set this settings first
 
