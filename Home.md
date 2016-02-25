@@ -253,3 +253,5 @@ DEBMIRROR
 https://help.ubuntu.com/community/Debmirror
 
 
+## FUENTES
+* https://help.ubuntu.com/community/Installation/FromLinux
